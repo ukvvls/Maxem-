@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c1020">
+  <meta name="description" content="Maxem — مساحة ذكية لفهم دروسك وتنظيمها ومراجعتها.">
+  <title>Maxem — Study, clearly.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="ambient ambient-c"></div>
+  <div class="app-shell">
+    <header class="topbar glass">
+      <a class="brand" href="#" aria-label="Maxem home"><span class="brand-mark">M</span><span>maxem</span></a>
+      <div class="topbar-center"><span class="status-dot"></span><span id="headerStatus">مساحتك الدراسية جاهزة</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" title="تغيير المظهر" aria-label="تغيير المظهر">◐</button>
+        <button class="avatar-btn" id="openAdmin" title="غرفة الإدارة">A</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL STUDY SPACE</span>
+            <h1>ذاكر بذكاء.<br><span class="gradient-text">وافهم بعمق.</span></h1>
+            <p>حوّل صفحاتك وملاحظاتك إلى دروس واضحة، خرائط ذهنية، وطرق مراجعة تساعدك تتعلم بثقة.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-nav="studio">ابدأ جلسة مذاكرة <span>↗</span></button>
+              <button class="btn btn-ghost" data-nav="archive">مكتبتي <span>⌁</span></button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="glass-orb"><div class="orb-core">M<span>.</span></div><i class="orb-spark spark-one"></i><i class="orb-spark spark-two"></i></div>
+            <div class="float-card float-card-top"><span class="mini-icon purple">✦</span><div><b>فهم أعمق</b><small>من النص إلى الفكرة</small></div></div>
+            <div class="float-card float-card-bottom"><span class="mini-icon cyan">⌘</span><div><b>مراجعة أذكى</b><small>تعلّم على خطوات</small></div></div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">OVERVIEW</span><h2>مسارك الدراسي</h2></div><span class="muted" id="todayLabel"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card glass"><span class="stat-icon">▤</span><span class="stat-label">دروس محفوظة</span><strong id="statLessons">0</strong><small>في مكتبتك</small></article>
+          <article class="stat-card glass"><span class="stat-icon">◷</span><span class="stat-label">وقت المذاكرة</span><strong id="statMinutes">0 <em>د</em></strong><small>إجمالي وقتك المسجل</small></article>
+          <article class="stat-card glass"><span class="stat-icon">✧</span><span class="stat-label">رتبتك الحالية</span><strong id="statRank">مبتدئ</strong><small id="statNext">ابدأ أول جلسة</small></article>
+        </div>
+        <div class="home-bottom">
+          <article class="glass welcome-card">
+            <div><span class="eyebrow">QUICK START</span><h3>عندك درس جديد؟</h3><p>الصق النص أو ارفع ملف PDF أو صور الصفحات، وابدأ تحويله إلى تجربة مذاكرة منظمة.</p><button class="btn btn-primary" data-nav="studio">افتح استوديو الدراسة <span>→</span></button></div>
+            <div class="welcome-symbol">✳</div>
+          </article>
+          <article class="glass tip-card"><span class="tip-icon">✦</span><span class="eyebrow">STUDY TIP</span><h3>خطوة صغيرة تصنع فرقًا</h3><p>بعد قراءة كل فكرة، حاول شرحها بكلماتك قبل الانتقال للفكرة التالية.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-studio">
+        <div class="page-title"><div><span class="eyebrow">STUDY STUDIO</span><h1>استوديو الدراسة</h1><p>أدخل محتواك، راجعه، ثم حوّله إلى تجربة تعلم متكاملة.</p></div><span class="pill-label">01 / CREATE</span></div>
+        <div class="studio-grid">
+          <section class="glass input-panel">
+            <div class="panel-head"><div><span class="step-number">01</span><h2>مصدر الدرس</h2></div><span class="muted">اختر طريقة الإدخال</span></div>
+            <div class="source-tabs" role="tablist">
+              <button class="source-tab active" data-source="text">كتابة / لصق</button>
+              <button class="source-tab" data-source="file">ملفات</button>
+              <button class="source-tab" data-source="url">رابط</button>
+            </div>
+            <div class="source-pane active" id="source-text">
+              <label class="field-label" for="lessonTitle">اسم المادة أو الدرس <span>اختياري</span></label>
+              <input class="text-input" id="lessonTitle" placeholder="مثال: الأحياء — الخلية" maxlength="100">
+              <label class="field-label" for="sourceText">محتوى الدرس</label>
+              <textarea class="text-area" id="sourceText" placeholder="الصق نص الدرس هنا...&#10;&#10;يمكنك أيضًا كتابة ملاحظاتك مباشرة."></textarea>
+              <div class="editor-tools"><button class="text-action" id="insertBreak">＋ إضافة فاصل درس</button><span id="charCount">0 حرف</span></div>
+            </div>
+            <div class="source-pane" id="source-file">
+              <div class="dropzone" id="dropzone"><div class="upload-symbol">⇧</div><b>اسحب ملفاتك إلى هنا</b><span>أو اختر من جهازك — PDF أو صور</span><label class="btn btn-outline file-pick">اختيار الملفات<input type="file" id="fileInput" accept="application/pdf,image/*" multiple hidden></label><small>يمكنك إضافة أكثر من صورة أو ملف PDF.</small></div>
+              <div class="file-list" id="fileList"></div>
+              <div class="ocr-options" id="ocrOptions">
+                <div class="range-row"><label>من صفحة <input id="fromPage" class="mini-input" type="number" min="1" value="1"></label><label>إلى صفحة <input id="toPage" class="mini-input" type="number" min="1" value="8"></label></div>
+                <label class="check-row"><input type="checkbox" id="preprocess" checked> تحسين التباين وتحويل الصورة لرمادي قبل OCR</label>
+                <p class="helper-text">المعالجة تتم صفحة بصفحة لتقليل الضغط على الهاتف. قد يستغرق OCR وقتًا حسب حجم الملف والجهاز.</p>
+                <div class="progress-wrap hidden" id="ocrProgressWrap"><div class="progress-meta"><span id="ocrStatus">جارٍ التحضير...</span><span id="ocrPercent">0%</span></div><div class="progress-track"><i id="ocrProgress"></i></div><button class="text-action danger-text" id="cancelOcr">إيقاف المعالجة</button></div>
+              </div>
+              <button class="btn btn-outline full-width" id="extractFiles">استخراج النص من الملفات <span>↗</span></button>
+            </div>
+            <div class="source-pane" id="source-url">
+              <label class="field-label" for="sourceUrl">رابط PDF أو Google Drive</label>
+              <input class="text-input" id="sourceUrl" type="url" placeholder="https://...">
+              <p class="helper-text">روابط Google Drive العامة قد يتم تحويلها تلقائيًا. إذا منع الموقع الوصول المباشر (CORS) أو احتاج تسجيل دخول، نزّل الملف وارفعه من جهازك.</p>
+              <button class="btn btn-outline full-width" id="fetchUrl">جلب الملف من الرابط <span>↗</span></button>
+            </div>
+            <div class="editor-footer"><span class="privacy-note">⌑ تتم معالجة الملفات محليًا في متصفحك</span><button class="btn btn-primary" id="analyzeBtn">حلّل وقسّم الدرس <span>✦</span></button></div>
+            <div class="notice hidden" id="inputNotice" role="status"></div>
+          </section>
+
+          <aside class="glass workflow-panel">
+            <span class="eyebrow">HOW IT WORKS</span><h3>من الصفحة إلى الفهم</h3>
+            <div class="workflow-list">
+              <div class="workflow-item"><span class="workflow-icon">01</span><div><b>أدخل المحتوى</b><p>نص، ملف PDF، أو صور صفحات.</p></div></div>
+              <div class="workflow-item"><span class="workflow-icon">02</span><div><b>راجع النص</b><p>صحّح أخطاء الاستخراج قبل التحليل.</p></div></div>
+              <div class="workflow-item"><span class="workflow-icon">03</span><div><b>استكشف الدروس</b><p>ملخصات، خرائط ذهنية، وأسئلة.</p></div></div>
+            </div>
+            <div class="workflow-note"><span>✦</span><p><b>نصيحة:</b> كلما كان النص أوضح، كانت النتائج المحلية أكثر تنظيمًا.</p></div>
+          </aside>
+        </div>
+
+        <section class="glass results-panel hidden" id="resultsPanel">
+          <div class="panel-head"><div><span class="step-number">02</span><h2>دروسك المستخرجة</h2></div><button class="text-action" id="reanalyzeBtn">↻ إعادة التقسيم</button></div>
+          <div class="lesson-layout"><div class="lesson-list" id="lessonList"></div><div class="lesson-view" id="lessonView"></div></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-archive">
+        <div class="page-title"><div><span class="eyebrow">YOUR LIBRARY</span><h1>مكتبتي</h1><p>كل الدروس التي حفظتها في مكان واحد.</p></div><button class="btn btn-outline" id="exportBackup">↓ تصدير نسخة</button></div>
+        <div class="archive-toolbar"><input class="text-input search-input" id="archiveSearch" placeholder="ابحث في دروسك..."><label class="btn btn-outline file-pick">استيراد نسخة<input type="file" id="importBackup" accept="application/json" hidden></label></div>
+        <div class="archive-grid" id="archiveGrid"></div>
+        <div class="empty-state" id="archiveEmpty"><div>⌁</div><h3>مكتبتك لسه فاضية</h3><p>احفظ أول درس من استوديو الدراسة وسيظهر هنا.</p><button class="btn btn-primary" data-nav="studio">ابدأ الآن</button></div>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="page-title"><div><span class="eyebrow">YOUR PROGRESS</span><h1>تقدمك الدراسي</h1><p>تابع وقتك وخطواتك الصغيرة.</p></div></div>
+        <div class="stats-grid progress-stats"><article class="stat-card glass"><span class="stat-icon">◷</span><span class="stat-label">دقائق المذاكرة</span><strong id="progressMinutes">0</strong><small>وقت مسجل داخل Maxem</small></article><article class="stat-card glass"><span class="stat-icon">▤</span><span class="stat-label">دروس محفوظة</span><strong id="progressLessons">0</strong><small>إجمالي المكتبة</small></article><article class="stat-card glass"><span class="stat-icon">✧</span><span class="stat-label">المستوى</span><strong id="progressRank">مبتدئ</strong><small id="progressPoints">0 نقطة</small></article></div>
+        <div class="glass rank-card"><div><span class="eyebrow">RANK PROGRESSION</span><h2 id="rankTitle">رحلتك بدأت للتو</h2><p id="rankDescription">ابدأ جلسة مذاكرة وسجّل تقدمك.</p></div><div class="rank-progress"><div class="rank-progress-meta"><span id="rankCurrent">مبتدئ</span><span id="rankNextLabel">متعلم</span></div><div class="progress-track"><i id="rankBar"></i></div><small id="rankRemaining">ابدأ أول جلسة لتجميع النقاط</small></div></div>
+        <div class="glass session-card"><div class="panel-head"><div><span class="step-number">⌁</span><h2>جلسة مذاكرة</h2></div><span class="muted" id="timerStatus">جاهز للبدء</span></div><div class="timer-display" id="timerDisplay">00:00</div><div class="timer-actions"><button class="btn btn-primary" id="timerStart">ابدأ الجلسة</button><button class="btn btn-outline" id="timerStop" disabled>إنهاء وتسجيل</button></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-dock glass" aria-label="التنقل الرئيسي">
+      <span class="dock-indicator" id="dockIndicator"></span>
+      <button class="dock-item active" data-page="home"><span>⌂</span><small>الرئيسية</small></button>
+      <button class="dock-item" data-page="studio"><span>✧</span><small>استوديو</small></button>
+      <button class="dock-item" data-page="archive"><span>▤</span><small>مكتبتي</small></button>
+      <button class="dock-item" data-page="progress"><span>◷</span><small>تقدمي</small></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <section class="modal glass admin-modal"><button class="modal-close" data-close="adminModal" aria-label="إغلاق">×</button><span class="eyebrow">PRIVATE SPACE</span><h2 id="adminTitle">غرفة الإدارة</h2><p class="muted">إعدادات التحليل والاتصال.</p>
+      <div id="adminLocked"><label class="field-label" for="adminPassword">كلمة المرور</label><input class="text-input" type="password" id="adminPassword" autocomplete="current-password" placeholder="أدخل كلمة المرور"><button class="btn btn-primary full-width" id="unlockAdmin">فتح الغرفة</button><p class="helper-text" id="adminLockHint">أول مرة؟ أنشئ كلمة مرور للإدارة.</p></div>
+      <div id="adminSettings" class="hidden">
+        <div class="settings-block"><label class="field-label" for="analysisMode">طريقة التحليل</label><select class="text-input" id="analysisMode"><option value="local">المحلل المحلي — بدون إنترنت</option><option value="worker">Cloudflare Worker Proxy</option><option value="gemini">Gemini API — استخدام شخصي</option></select></div>
+        <div class="settings-block hidden" id="workerSettings"><label class="field-label" for="workerUrl">عنوان Worker</label><input class="text-input" id="workerUrl" placeholder="/api/lesson"></div>
+        <div class="settings-block hidden" id="geminiSettings"><label class="field-label" for="geminiKey">Gemini API Key</label><input class="text-input" type="password" id="geminiKey" placeholder="ضع المفتاح الشخصي هنا"><p class="helper-text">يُحفظ محليًا على هذا الجهاز فقط. لا تضع مفتاحًا سريًا على موقع عام.</p></div>
+        <div class="settings-block"><label class="field-label" for="newAdminPassword">تغيير كلمة مرور الإدارة</label><input class="text-input" type="password" id="newAdminPassword" placeholder="اتركه فارغًا دون تغيير"></div>
+        <div class="admin-actions"><button class="btn btn-primary" id="saveSettings">حفظ الإعدادات</button><button class="btn btn-outline" id="lockAdmin">قفل الغرفة</button></div>
+        <p class="security-note">تنبيه: قفل الإدارة داخل Static Site واجهة خصوصية محلية فقط، وليس نظام صلاحيات آمنًا. استخدم Worker لحماية مفاتيح الخدمات.</p>
+      </div>
+      <div class="notice hidden" id="adminNotice"></div>
+    </section>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>

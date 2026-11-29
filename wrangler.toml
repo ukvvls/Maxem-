@@ -1,0 +1,7 @@
+name = "maxem-api"
+main = "worker.js"
+compatibility_date = "2026-11-29"
+
+[vars]
+# Comma-separated origins, e.g. "https://yourname.github.io"
+ALLOWED_ORIGINS = "https://YOUR_USERNAME.github.io"
